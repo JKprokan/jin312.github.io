@@ -44,9 +44,11 @@
 
         result.textContent = message;
         await report(message);
-      } catch (e) {
-        result.textContent = String(e);
-        await report("ERROR: " + String(e));
+      } } catch(e) {
+          await report(
+            "ERROR: " + e.name + " | " + e.message
+          );
+        }
       }
 
       document.title = "DONE";
