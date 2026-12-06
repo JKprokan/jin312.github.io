@@ -44,11 +44,12 @@
 
         result.textContent = message;
         await report(message);
-      } } catch(e) {
-          await report(
-            "ERROR: " + e.name + " | " + e.message
-          );
-        }
+
+      } catch (e) {
+        result.textContent = "ERROR: " + e.name;
+        await report(
+          "DEBUG-20261206: " + e.name + " | " + e.message
+        );
       }
 
       document.title = "DONE";
